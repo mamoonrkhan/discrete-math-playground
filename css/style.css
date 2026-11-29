@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f7f9; color: #222; }
+header { background: #2d3e50; color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 24px; }
+header h1 { font-size: 20px; margin: 0; }
+nav { display: flex; gap: 8px; }
+.tab { background: transparent; color: #cfd8e3; border: 1px solid #4a5d72; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+.tab.active { background: #fff; color: #2d3e50; }
+main { padding: 24px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.hint { color: #555; margin-top: 0; }
+.row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+svg { background: #fff; border: 1px solid #ccd; border-radius: 6px; }
+aside { min-width: 220px; }
+aside h3 { margin: 16px 0 6px; font-size: 14px; text-transform: uppercase; color: #667; }
+pre { background: #fff; border: 1px solid #dde; padding: 8px; margin: 0; font-size: 13px; }
+button { font: inherit; cursor: pointer; }
+
+.vertex circle { fill: #4a90d9; stroke: #2d3e50; stroke-width: 2; cursor: pointer; }
+.vertex.selected circle { fill: #f5a623; }
+.vertex.visited circle { fill: #7ed321; }
+.vertex text { fill: #fff; font-size: 13px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.edge { stroke: #556; stroke-width: 2; }
+
+.logic-box { background: #fff; border: 1px solid #ccd; border-radius: 6px; padding: 16px; }
+.inputs { display: flex; gap: 8px; margin: 12px 0; }
+.bit { padding: 6px 14px; border: 1px solid #889; border-radius: 4px; background: #eee; }
+.bit.on { background: #7ed321; border-color: #5a9a17; }
+.output { font-size: 18px; font-weight: bold; margin-top: 8px; }
+.output.on { color: #3c8a00; }
+table { border-collapse: collapse; background: #fff; }
+td, th { border: 1px solid #ccd; padding: 4px 12px; text-align: center; }
+tr.current { background: #fff3c4; }
+.wire { stroke: #999; stroke-width: 3; }
+.wire.on { stroke: #7ed321; }
+.gate-body { fill: #eef2f7; stroke: #2d3e50; stroke-width: 2; }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discrete Math Playground</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Discrete Math Playground</h1>
+    <nav>
+      <button class="tab active" data-tab="graph">Graphs</button>
+      <button class="tab" data-tab="logic">Logic Gates</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Graph section -->
+    <section id="graph" class="panel active">
+      <p class="hint">Click empty space to add a vertex. Click two vertices to add an edge between them. Shift+click a vertex to start a BFS from it.</p>
+      <div class="row">
+        <svg id="graph-canvas" width="600" height="400"></svg>
+        <aside>
+          <button id="graph-clear">Clear</button>
+          <h3>Stats</h3>
+          <ul id="graph-stats"></ul>
+          <h3>Adjacency matrix</h3>
+          <pre id="graph-matrix"></pre>
+          <h3>BFS order</h3>
+          <pre id="graph-bfs">(shift+click a vertex)</pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Logic section -->
+    <section id="logic" class="panel">
+      <p class="hint">Pick a gate and flip the inputs. The truth table highlights the current row.</p>
+      <div class="row">
+        <div class="logic-box">
+          <label>Gate
+            <select id="gate-select">
+              <option>AND</option><option>OR</option><option>NOT</option>
+              <option>NAND</option><option>NOR</option><option>XOR</option><option>XNOR</option>
+            </select>
+          </label>
+          <div class="inputs">
+            <button id="in-a" class="bit">A = 0</button>
+            <button id="in-b" class="bit">B = 0</button>
+          </div>
+          <svg id="gate-canvas" width="320" height="160"></svg>
+          <div id="gate-output" class="output">Output = 0</div>
+        </div>
+        <aside>
+          <h3>Truth table</h3>
+          <table id="truth-table"></table>
+          <h3>Expression</h3>
+          <pre id="gate-expr"></pre>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/graph.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
