@@ -77,6 +77,26 @@
           <pre id="ha-binary"></pre>
         </aside>
       </div>
+
+      <h2>Full adder</h2>
+      <p class="hint">Adds three bits (A, B and a carry-in). Built from two half adders and an OR gate: Sum = A XOR B XOR Cin, Cout = (A AND B) OR (Cin AND (A XOR B)).</p>
+      <div class="row">
+        <div class="logic-box">
+          <div class="inputs">
+            <button id="fa-a" class="bit">A = 0</button>
+            <button id="fa-b" class="bit">B = 0</button>
+            <button id="fa-c" class="bit">Cin = 0</button>
+          </div>
+          <svg id="fa-canvas" width="500" height="220"></svg>
+          <div id="fa-output" class="output">Sum = 0, Cout = 0</div>
+        </div>
+        <aside>
+          <h3>Truth table</h3>
+          <table id="fa-table"></table>
+          <h3>In binary</h3>
+          <pre id="fa-binary"></pre>
+        </aside>
+      </div>
     </section>
   </main>
 

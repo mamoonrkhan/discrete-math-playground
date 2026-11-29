@@ -18,6 +18,12 @@ for (const a of [0, 1]) for (const b of [0, 1]) {
   assert.strictEqual(carry * 2 + sum, a + b, `half adder ${a}+${b}`);
 }
 
+// Full adder: a + b + cin = (carry, sum)
+for (const a of [0, 1]) for (const b of [0, 1]) for (const c of [0, 1]) {
+  const { sum, carry } = Logic.fullAdder(a, b, c);
+  assert.strictEqual(carry * 2 + sum, a + b + c, `full adder ${a}+${b}+${c}`);
+}
+
 // Graph: path 0-1-2 plus isolated vertex 3
 [0, 1, 2, 3].forEach(i => Graph.addVertex(i * 10, 0));
 Graph.addEdge(0, 1); Graph.addEdge(1, 2); Graph.addEdge(2, 1); // duplicate ignored
