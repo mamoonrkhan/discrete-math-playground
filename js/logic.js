@@ -34,6 +34,21 @@ const Logic = (() => {
     return { sum: h2.sum, carry: evaluate('OR', h1.carry, h2.carry), s1: h1.sum, c1: h1.carry, c2: h2.carry };
   }
 
+  // Ripple-carry adder: chain of full adders. Bits are least-significant first.
+  function rippleCarryAdder(aBits, bBits, cin = 0) {
+    const sum = [];
+    const carries = [cin];   // carries[i] is the carry into bit i
+    for (let i = 0; i < aBits.length; i++) {
+      const r = fullAdder(aBits[i], bBits[i], carries[i]);
+      sum.push(r.sum);
+      carries.push(r.carry);
+    }
+    return { sum, carries, cout: carries[carries.length - 1] };
+  }
+
+  const toBits = (n, width) => Array.from({ length: width }, (_, i) => (n >> i) & 1);
+  const fromBits = bits => bits.reduce((acc, bit, i) => acc + (bit << i), 0);
+
   // ---- UI ----
   const NS = 'http://www.w3.org/2000/svg';
   let a = 0, b = 0;
@@ -198,7 +213,71 @@ const Logic = (() => {
     drawFullAdder(a, b, c, r);
   }
 
+  // ---- ripple-carry adder UI ----
+  const RC_BITS = 4;
+  let rc = { a: [0, 0, 0, 0], b: [0, 0, 0, 0] };   // least-significant bit first
+
+  function drawRippleCarry(a, b, r) {
+    const svg = document.getElementById('rc-canvas');
+    svg.innerHTML = '';
+    for (let i = 0; i < RC_BITS; i++) {
+      const x = 440 - i * 120;   // bit 0 on the right, like written numbers
+      wire(svg, `${x + 25},30 ${x + 25},70`, a[i]);
+      wire(svg, `${x + 55},30 ${x + 55},70`, b[i]);
+      wire(svg, `${x + 40},140 ${x + 40},185`, r.sum[i]);
+      // carry out of this adder goes left into the next one
+      wire(svg, `${x},105 ${x - 40},105`, r.carries[i + 1]);
+      box(svg, x, 70, 'FA ' + i, 80, 70);
+      label(svg, x + 15, 22, 'A' + i);
+      label(svg, x + 45, 22, 'B' + i);
+      label(svg, x + 33, 202, 'S' + i);
+      label(svg, x - 34, 98, i === RC_BITS - 1 ? 'Cout' : 'C' + (i + 1));
+    }
+    // carry into bit 0 is fixed at 0
+    wire(svg, '550,105 520,105', 0);
+    label(svg, 534, 98, '0');
+  }
+
+  function bitButtons(containerId, bits, key) {
+    const box = document.getElementById(containerId);
+    box.innerHTML = '';
+    for (let i = RC_BITS - 1; i >= 0; i--) {
+      const btn = document.createElement('button');
+      btn.className = 'bit' + (bits[i] ? ' on' : '');
+      btn.textContent = bits[i];
+      btn.title = `${key}${i} (worth ${1 << i})`;
+      btn.addEventListener('click', () => { rc[key.toLowerCase()][i] ^= 1; renderRippleCarry(); });
+      box.appendChild(btn);
+    }
+  }
+
+  function renderRippleCarry() {
+    const { a, b } = rc;
+    const r = rippleCarryAdder(a, b);
+    const aDec = fromBits(a), bDec = fromBits(b);
+    const total = fromBits([...r.sum, r.cout]);
+
+    bitButtons('rc-a', a, 'A');
+    bitButtons('rc-b', b, 'B');
+    document.getElementById('rc-a-dec').textContent = `= ${aDec}`;
+    document.getElementById('rc-b-dec').textContent = `= ${bDec}`;
+
+    const msb = bits => [...bits].reverse().join('');
+    document.getElementById('rc-output').textContent =
+      `${aDec} + ${bDec} = ${total}` + (r.cout ? '  (carry out: the answer needs a 5th bit)' : '');
+
+    document.getElementById('rc-columns').textContent =
+      `carries   ${msb(r.carries.slice(0, RC_BITS))}\n` +
+      `  A       ${msb(a)}\n` +
+      `+ B       ${msb(b)}\n` +
+      `-------------\n` +
+      `= Sum    ${r.cout}${msb(r.sum)}`;
+
+    drawRippleCarry(a, b, r);
+  }
+
   function init() {
+    renderRippleCarry();
     document.getElementById('fa-a').addEventListener('click', () => { fa.a ^= 1; renderFullAdder(); });
     document.getElementById('fa-b').addEventListener('click', () => { fa.b ^= 1; renderFullAdder(); });
     document.getElementById('fa-c').addEventListener('click', () => { fa.c ^= 1; renderFullAdder(); });
@@ -212,7 +291,7 @@ const Logic = (() => {
     render();
   }
 
-  return { init, gates, evaluate, truthTable, halfAdder, fullAdder };
+  return { init, gates, evaluate, truthTable, halfAdder, fullAdder, rippleCarryAdder, toBits, fromBits };
 })();
 
 if (typeof module !== 'undefined') module.exports = Logic;

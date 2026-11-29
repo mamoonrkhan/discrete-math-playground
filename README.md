@@ -18,6 +18,7 @@ A very small, dependency-free web page for poking at a few discrete math ideas.
 - Truth table with the current row highlighted, plus the Boolean expression
 - Half adder circuit (XOR for sum, AND for carry) with a wiring diagram
 - Full adder built from two half adders and an OR gate, with an 8-row truth table
+- 4-bit ripple-carry adder made of four full adders, with clickable bits and column addition
 
 ## Running
 
@@ -31,5 +32,5 @@ node test/run.js
 
 ## Ideas for later
 - Directed / weighted graphs, DFS, shortest paths
-- Chaining full adders into a multi-bit ripple-carry adder
+- Subtraction with two's complement
 - Set operations and Venn diagrams

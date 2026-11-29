@@ -24,6 +24,12 @@ for (const a of [0, 1]) for (const b of [0, 1]) for (const c of [0, 1]) {
   assert.strictEqual(carry * 2 + sum, a + b + c, `full adder ${a}+${b}+${c}`);
 }
 
+// Ripple-carry adder: every pair of 4-bit numbers
+for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) {
+  const r = Logic.rippleCarryAdder(Logic.toBits(a, 4), Logic.toBits(b, 4));
+  assert.strictEqual(Logic.fromBits([...r.sum, r.cout]), a + b, `ripple ${a}+${b}`);
+}
+
 // Graph: path 0-1-2 plus isolated vertex 3
 [0, 1, 2, 3].forEach(i => Graph.addVertex(i * 10, 0));
 Graph.addEdge(0, 1); Graph.addEdge(1, 2); Graph.addEdge(2, 1); // duplicate ignored

@@ -35,3 +35,6 @@ tr.current { background: #fff3c4; }
 .wire.on { stroke: #7ed321; }
 .gate-body { fill: #eef2f7; stroke: #2d3e50; stroke-width: 2; }
 .panel h2 { margin: 32px 0 8px; font-size: 18px; }
+.bit-label { width: 20px; font-weight: bold; align-self: center; }
+.dec { align-self: center; color: #555; margin-left: 8px; }
+.inputs span { display: flex; gap: 6px; }
