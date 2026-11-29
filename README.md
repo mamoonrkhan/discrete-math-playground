@@ -16,6 +16,7 @@ A very small, dependency-free web page for poking at a few discrete math ideas.
 - AND, OR, NOT, NAND, NOR, XOR, XNOR
 - Toggle inputs and watch the output change
 - Truth table with the current row highlighted, plus the Boolean expression
+- Half adder circuit (XOR for sum, AND for carry) with a wiring diagram
 
 ## Running
 
@@ -29,5 +30,5 @@ node test/run.js
 
 ## Ideas for later
 - Directed / weighted graphs, DFS, shortest paths
-- Chaining gates into small circuits (half adder, full adder)
+- Full adder built from two half adders
 - Set operations and Venn diagrams

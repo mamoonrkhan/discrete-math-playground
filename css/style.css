@@ -34,3 +34,4 @@ tr.current { background: #fff3c4; }
 .wire { stroke: #999; stroke-width: 3; }
 .wire.on { stroke: #7ed321; }
 .gate-body { fill: #eef2f7; stroke: #2d3e50; stroke-width: 2; }
+.panel h2 { margin: 32px 0 8px; font-size: 18px; }

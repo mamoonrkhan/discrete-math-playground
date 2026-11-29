@@ -22,6 +22,11 @@ const Logic = (() => {
     return rows;
   }
 
+  // Half adder: two bits in, sum and carry out.
+  function halfAdder(a, b) {
+    return { sum: evaluate('XOR', a, b), carry: evaluate('AND', a, b) };
+  }
+
   // ---- UI ----
   const NS = 'http://www.w3.org/2000/svg';
   let a = 0, b = 0;
@@ -75,14 +80,77 @@ const Logic = (() => {
     drawGate(name, out);
   }
 
+  // ---- half adder UI ----
+  let ha = { a: 0, b: 0 };
+
+  function wire(svg, points, on) {
+    svg.appendChild(el('polyline', { points, fill: 'none', class: 'wire' + (on ? ' on' : '') }));
+  }
+
+  function box(svg, x, y, label) {
+    svg.appendChild(el('rect', { x, y, width: 80, height: 50, rx: 8, class: 'gate-body' }));
+    const t = el('text', { x: x + 40, y: y + 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 'bold' });
+    t.textContent = label;
+    svg.appendChild(t);
+  }
+
+  function label(svg, x, y, text) {
+    const t = el('text', { x, y, 'font-size': 13 });
+    t.textContent = text;
+    svg.appendChild(t);
+  }
+
+  function drawHalfAdder(a, b, sum, carry) {
+    const svg = document.getElementById('ha-canvas');
+    svg.innerHTML = '';
+    // A splits to both gates (top input of each), B splits to both (bottom input of each)
+    wire(svg, '30,50 140,50', a);
+    wire(svg, '90,50 90,135 140,135', a);
+    wire(svg, '30,150 60,150 60,75 140,75', b);
+    wire(svg, '60,150 140,150', b);
+    svg.appendChild(el('circle', { cx: 90, cy: 50, r: 4, fill: '#555' }));
+    svg.appendChild(el('circle', { cx: 60, cy: 150, r: 4, fill: '#555' }));
+    box(svg, 140, 37, 'XOR');
+    box(svg, 140, 118, 'AND');
+    wire(svg, '220,62 300,62', sum);
+    wire(svg, '220,143 300,143', carry);
+    label(svg, 8, 54, 'A');
+    label(svg, 8, 154, 'B');
+    label(svg, 306, 66, 'Sum');
+    label(svg, 306, 147, 'Carry');
+  }
+
+  function renderHalfAdder() {
+    const { a, b } = ha;
+    const { sum, carry } = halfAdder(a, b);
+    const btnA = document.getElementById('ha-a');
+    const btnB = document.getElementById('ha-b');
+    btnA.textContent = `A = ${a}`; btnA.classList.toggle('on', !!a);
+    btnB.textContent = `B = ${b}`; btnB.classList.toggle('on', !!b);
+
+    document.getElementById('ha-output').textContent = `Sum = ${sum}, Carry = ${carry}`;
+    document.getElementById('ha-binary').textContent = `${a} + ${b} = ${carry}${sum} (binary) = ${a + b} (decimal)`;
+
+    const rows = [];
+    for (const x of [0, 1]) for (const y of [0, 1]) rows.push({ x, y, ...halfAdder(x, y) });
+    document.getElementById('ha-table').innerHTML =
+      '<tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr>' +
+      rows.map(r => `<tr class="${r.x === a && r.y === b ? 'current' : ''}"><td>${r.x}</td><td>${r.y}</td><td>${r.sum}</td><td>${r.carry}</td></tr>`).join('');
+
+    drawHalfAdder(a, b, sum, carry);
+  }
+
   function init() {
+    document.getElementById('ha-a').addEventListener('click', () => { ha.a ^= 1; renderHalfAdder(); });
+    document.getElementById('ha-b').addEventListener('click', () => { ha.b ^= 1; renderHalfAdder(); });
+    renderHalfAdder();
     document.getElementById('in-a').addEventListener('click', () => { a ^= 1; render(); });
     document.getElementById('in-b').addEventListener('click', () => { b ^= 1; render(); });
     document.getElementById('gate-select').addEventListener('change', render);
     render();
   }
 
-  return { init, gates, evaluate, truthTable };
+  return { init, gates, evaluate, truthTable, halfAdder };
 })();
 
 if (typeof module !== 'undefined') module.exports = Logic;

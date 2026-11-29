@@ -12,6 +12,12 @@ for (const [name, outs] of Object.entries(expected)) {
 }
 assert.deepStrictEqual(Logic.truthTable('NOT').map(r => r.out), [1, 0]);
 
+// Half adder: a + b = (carry, sum)
+for (const a of [0, 1]) for (const b of [0, 1]) {
+  const { sum, carry } = Logic.halfAdder(a, b);
+  assert.strictEqual(carry * 2 + sum, a + b, `half adder ${a}+${b}`);
+}
+
 // Graph: path 0-1-2 plus isolated vertex 3
 [0, 1, 2, 3].forEach(i => Graph.addVertex(i * 10, 0));
 Graph.addEdge(0, 1); Graph.addEdge(1, 2); Graph.addEdge(2, 1); // duplicate ignored
